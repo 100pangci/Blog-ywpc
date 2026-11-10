@@ -16,7 +16,7 @@ comment: false
 ### プロフィールのピン留め
 
 * [PaperVaultQR](https://github.com/100pangci/PaperVaultQR)：データを印刷可能な QR コードに分割し、紙のオフラインバックアップを作成・スキャン画像から復元します。
-* [mpvKt](https://github.com/100pangci/mpvKt)：mpv をベースに継続メンテナンスしている Android プレイヤーのフォークです。基盤には [mpv-android](https://github.com/100pangci/mpv-android) を使用しています。
+* [mpvKt](https://github.com/100pangci/mpvKt)：関連ライブラリの [mpv-android](https://github.com/100pangci/mpv-android) を基盤に Jetpack Compose で構築した、継続メンテナンス中の Android プレイヤーのフォークです。
 * [Noxfold-Sync](https://github.com/100pangci/Noxfold-Sync)：Syncthing-Fork から派生した Android ファイル同期アプリです。UI とサービス層を大幅に再構築しています。
 * [「提問の智慧」Galgame 版](https://github.com/GalGame-Work/How-To-Ask-Questions-The-Smart-Way-Galgame)：Galgame コミュニティ向けに編集した、技術的な質問のガイドです。
 * [vn_patch](https://github.com/GalGame-Work/vn_patch)：ビジュアルノベル中国語パッチの旧作アーカイブです。
@@ -24,6 +24,7 @@ comment: false
 
 ### その他の主なプロジェクト
 
+* [XFS-for-Windows](https://github.com/100pangci/XFS-for-Windows)：Windows ネイティブの XFS v5 ツールキットです。フォーマットと読み取りに加え、実験的なトランザクション書き込みと内部ジャーナルの復旧に対応します（C++20、WinFsp）。
 * [Syncthing-for-magisk](https://github.com/100pangci/Syncthing-for-magisk)：メンテナンスを再開した Magisk モジュールです。Syncthing を Android のバックグラウンドシステムサービスとして実行し、起動時の自動開始、複数 ABI、最新安定版への追従に対応します。
 * [EfuSeek](https://github.com/100pangci/EfuSeek)：Everything の `.efu` ファイル一覧を、ディスクや NAS を走査せずに検索する Linux ネイティブアプリです。
 * [VNventory](https://github.com/100pangci/VNventory)：Galgame / Visual Novel の実物コレクションについて、版・所持数・購入費用を管理する Android アプリです。

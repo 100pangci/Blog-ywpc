@@ -16,7 +16,7 @@ comment: false
 ### 主页置顶
 
 * [PaperVaultQR](https://github.com/100pangci/PaperVaultQR)：将数据编码为二维码并排版打印，方便制作离线纸质冷备份，也支持从扫描图片恢复。
-* [mpvKt](https://github.com/100pangci/mpvKt)：基于 mpv 的 Android 播放器维护分支；底层使用配套的 [mpv-android](https://github.com/100pangci/mpv-android) 库。
+* [mpvKt](https://github.com/100pangci/mpvKt)：基于配套的 [mpv-android](https://github.com/100pangci/mpv-android) 并使用 Jetpack Compose 构建的 Android 播放器维护分支。
 * [Noxfold-Sync](https://github.com/100pangci/Noxfold-Sync)：由 Syncthing-Fork 演变而来的 Android 文件同步应用，在此基础上重构了界面与服务层。
 * [提问的智慧 · Galgame 版](https://github.com/GalGame-Work/How-To-Ask-Questions-The-Smart-Way-Galgame)：面向 Galgame 社区整理的技术提问指南。
 * [vn_patch](https://github.com/GalGame-Work/vn_patch)：视觉小说汉化补丁遗产归档仓库。
@@ -24,6 +24,7 @@ comment: false
 
 ### 其他代表项目
 
+* [XFS-for-Windows](https://github.com/100pangci/XFS-for-Windows)：面向 Windows 的 XFS v5 工具，包含格式化与读取功能，以及实验性的事务写入和内部日志恢复（C++20、WinFsp）。
 * [Syncthing-for-magisk](https://github.com/100pangci/Syncthing-for-magisk)：重新恢复维护的 Magisk 模块，让 Syncthing 作为 Android 后台系统服务运行，支持开机自启、多架构和自动跟进最新正式版。
 * [EfuSeek](https://github.com/100pangci/EfuSeek)：Linux 原生桌面应用，用于搜索 Everything 的 `.efu` 文件列表，不扫描实际磁盘或 NAS。
 * [VNventory](https://github.com/100pangci/VNventory)：Android Galgame / Visual Novel 实体收藏管理应用，记录具体版本、盒数与购买成本。

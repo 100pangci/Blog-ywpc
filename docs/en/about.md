@@ -16,7 +16,7 @@ Here are selected projects pinned or recently maintained on my [GitHub profile](
 ### Pinned on my profile
 
 * [PaperVaultQR](https://github.com/100pangci/PaperVaultQR): Encodes data as printable QR codes for offline paper backups, and restores it from scanned images.
-* [mpvKt](https://github.com/100pangci/mpvKt): A maintained Android player fork based on mpv, using the companion [mpv-android](https://github.com/100pangci/mpv-android) library.
+* [mpvKt](https://github.com/100pangci/mpvKt): A maintained Android player fork based on the companion [mpv-android](https://github.com/100pangci/mpv-android) library and built with Jetpack Compose.
 * [Noxfold-Sync](https://github.com/100pangci/Noxfold-Sync): An Android syncing app evolved from Syncthing-Fork, with its UI and service layer substantially rewritten.
 * [How To Ask Questions the Smart Way — Galgame Edition](https://github.com/GalGame-Work/How-To-Ask-Questions-The-Smart-Way-Galgame): A technical-question guide adapted for the Galgame community.
 * [vn_patch](https://github.com/GalGame-Work/vn_patch): An archive of legacy visual novel translation patches.
@@ -24,6 +24,7 @@ Here are selected projects pinned or recently maintained on my [GitHub profile](
 
 ### Other selected projects
 
+* [XFS-for-Windows](https://github.com/100pangci/XFS-for-Windows): A native Windows toolkit for XFS v5 with formatting and reading, plus experimental transactional writing and internal-journal recovery (C++20, WinFsp).
 * [Syncthing-for-magisk](https://github.com/100pangci/Syncthing-for-magisk): A revived Magisk module that runs Syncthing as a background Android system service, with boot startup, multi-ABI support, and builds that track the latest stable release.
 * [EfuSeek](https://github.com/100pangci/EfuSeek): A native Linux desktop app for searching Everything `.efu` file lists without scanning the disks or NAS themselves.
 * [VNventory](https://github.com/100pangci/VNventory): An Android collection manager for physical Galgame / visual novel editions, copies, and purchase costs.
