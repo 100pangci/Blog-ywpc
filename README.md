@@ -1,6 +1,14 @@
 # Ywpc's Blog
 
+<a name="project-top"></a>
+
+<p align="center"><img src=".github/readme-banner.svg" width="100%" alt="Journal / VitePress — Notes from the workbench"></p>
+
+<p align="center"><a href="#guide-1">本地开发</a> &nbsp; · &nbsp; <a href="#guide-2">发布文章</a> &nbsp; · &nbsp; <a href="#guide-3">构建</a></p>
+
 基于 [VitePress](https://vitepress.dev) 构建的个人博客，部署在 GitHub Pages。
+
+<a name="guide-1"></a>
 
 ## 本地开发
 
@@ -10,6 +18,8 @@ npm run docs:dev
 ```
 
 浏览器打开 http://localhost:5173/Blog-ywpc/ 查看效果。
+
+<a name="guide-2"></a>
 
 ## 发布文章
 
@@ -140,6 +150,8 @@ npm run docs:dev
 
 浏览器打开 `http://localhost:5173/Blog-ywpc/`，修改 Markdown 后页面会自动热更新。
 
+<a name="guide-3"></a>
+
 ## 构建
 
 ```bash
@@ -262,3 +274,7 @@ docs/.vitepress/
 - 列表页分页（每页 5/10/20 篇可切换）
 - 列表页按标签筛选
 - 列表页搜索（匹配标题、描述和标签）
+
+---
+
+<p align="center"><a href="https://github.com/100pangci">100pangci</a> &nbsp; · &nbsp; <a href="#project-top">↑ Blog-ywpc</a></p>
