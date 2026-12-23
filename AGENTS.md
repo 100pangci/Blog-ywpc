@@ -10,7 +10,7 @@ VitePress 个人博客，中/英/日，GitHub Pages 部署。
 | `npm run docs:build` | 构建到 `docs/.vitepress/dist` |
 | `npm run docs:preview` | 预览构建产物 |
 
-无测试/lint/typecheck/格式化。
+作品集静态检查使用 Node.js 24，在构建后运行 `node --test tests/projects.test.mjs`。无 lint/typecheck/格式化。
 
 > `lastUpdated: true` 会在构建时调用 `git`，PATH 里没有 git 会直接构建失败；CI 用 `fetch-depth: 0` 检出。
 > `ignoreDeadLinks: false`：站内死链会让构建失败（临时放行可改成 `true`）。
@@ -49,7 +49,7 @@ docs/                           # VitePress root
 │   └── theme/
 │       ├── index.ts            # 主题入口，注册插槽
 │       ├── composables/        # useContent, useI18n, usePosts, useLifePosts
-│       ├── components/         # 11 个 Vue 组件
+│       ├── components/         # Vue 组件
 │       ├── config/giscusTheme.ts  # Giscus 自定义主题 CSS
 │       └── style/              # 19 个 CSS 文件
 ├── zh/{posts,life,gallery}/    # 中文内容
@@ -69,7 +69,7 @@ docs/                           # VitePress root
   - 列表页（`posts/index.md`、`life/index.md`）与 `about.md`：不经过 `BlogPostMeta`，需要自己写 `# 标题`
 - `published: false` → 列表隐藏；`comment: false` → 关闭单篇 Giscus
 - 多语言文章：`en/`、`ja/` 下同名文件，slug 一致；翻译参考 `TRANSLATION_PROMPT.md`
-- **gallery 页**：通过 `<LightboxGallery />` 组件使用，非 Markdown 驱动
+- **gallery 页**：`<ProjectGallery />` 读取 `docs/.vitepress/theme/projects.ts`，可选截图由 `<LightboxGallery />` 展示。前三项同时展示在首页和关于页。项目名小写用作站内搜索定位的锚点。
 
 ## Vite 特定
 

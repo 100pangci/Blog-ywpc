@@ -8,19 +8,19 @@
 
 /* ========== 1. CSS Custom Properties (Light) ========== */
 :root {
-  --vp-c-brand-1: #d05880;
-  --vp-c-brand-2: #dc7090;
-  --vp-c-brand-3: #c0486e;
+  --vp-c-brand-1: #902046;
+  --vp-c-brand-2: #a12354;
+  --vp-c-brand-3: #a72c58;
   --vp-c-brand-soft: rgba(233, 82, 149, 0.14);
 
-  --vp-c-text-1: rgba(50, 48, 52, 0.92);
-  --vp-c-text-2: rgba(50, 48, 52, 0.72);
-  --vp-c-text-3: rgba(50, 48, 52, 0.50);
+  --vp-c-text-1: #252430;
+  --vp-c-text-2: #383a46;
+  --vp-c-text-3: #515363;
 
   --vp-c-bg: rgba(255, 255, 255, 0.58);
-  --vp-c-bg-soft: rgba(246, 246, 247, 0.55);
-  --vp-c-bg-elv: rgba(255, 255, 255, 0.72);
-  --vp-c-bg-alt: rgba(246, 246, 247, 0.55);
+  --vp-c-bg-soft: rgba(250, 250, 253, 0.75);
+  --vp-c-bg-elv: rgba(255, 255, 255, 0.81);
+  --vp-c-bg-alt: rgba(250, 250, 253, 0.75);
 
   --vp-nav-bg-color: rgba(255, 255, 255, 0.52);
   --vp-sidebar-bg-color: rgba(246, 246, 247, 0.52);
@@ -28,7 +28,7 @@
   --vp-code-block-bg: rgba(248, 248, 250, 0.58);
   --vp-code-bg: rgba(233, 82, 149, 0.08);
 
-  --vp-nav-screen-bg-color: rgba(255, 255, 255, 0.55);
+  --vp-nav-screen-bg-color: rgba(255, 255, 255, 0.95);
   --vp-c-divider: rgba(0, 0, 0, 0.06);
 
   --vp-c-bg-page: #f7f7f9;
@@ -39,6 +39,6 @@
   --vp-c-brand-shadow-strong: rgba(233, 82, 149, 0.32);
   --vp-c-brand-glow: rgba(233, 82, 149, 0.15);
   --vp-c-brand-glow-strong: rgba(233, 82, 149, 0.3);
-  --vp-c-brand-btn: #c0486e;
-  --vp-c-brand-btn-hover: #d05880;
+  --vp-c-brand-btn: #a72c58;
+  --vp-c-brand-btn-hover: #902046;
 }

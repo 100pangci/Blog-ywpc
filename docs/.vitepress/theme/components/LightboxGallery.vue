@@ -1,18 +1,23 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, nextTick, onBeforeUnmount } from 'vue'
+import { useI18n } from '../composables/useI18n'
 
 // ========== 类型与属性 ==========
 interface GalleryItem {
   src: string
   title: string
   desc: string
+  alt?: string
 }
 
-const props = defineProps<{ items: GalleryItem[] }>()
+const props = defineProps<{ items: readonly GalleryItem[] }>()
+const { t } = useI18n()
 
 // ========== 状态 ==========
+const dialog = ref<HTMLDialogElement>()
 const isOpen = ref(false)
 const activeIndex = ref(0)
+const current = computed(() => props.items[activeIndex.value])
 
 // 轮播动画
 const prevIndex = ref(-1)
@@ -27,6 +32,8 @@ const isZoomed = computed(() => zoom.value > 1)
 const isPanning = ref(false)
 let panStartX = 0
 let panStartY = 0
+let panOriginX = 0
+let panOriginY = 0
 let panMoved = false
 
 // 触摸滑动
@@ -51,19 +58,21 @@ const imgStyle = computed(() => {
 })
 
 // ========== 打开 / 关闭 ==========
-function open(index: number) {
+async function open(index: number) {
+  if (!props.items[index] || isOpen.value) return
   activeIndex.value = index
   resetZoom()
   isOpen.value = true
-  document.body.style.overflow = 'hidden'
+  await nextTick()
+  if (!dialog.value) return close()
+  dialog.value.showModal()
   preloadAdjacent(index)
 }
 
 function close() {
+  dialog.value?.close()
   isOpen.value = false
-  prevIndex.value = -1
-  isTransitioning.value = false
-  document.body.style.overflow = ''
+  onTransitionEnd()
 }
 
 // ========== 轮播切换 ==========
@@ -97,17 +106,20 @@ function resetZoom() {
   zoom.value = 1
   panX.value = 0
   panY.value = 0
+  isPanning.value = false
+  panMoved = false
+  cancelSwipe()
 }
 
 function onWheel(e: WheelEvent) {
   if (!isOpen.value) return
-  e.preventDefault()
   const delta = e.deltaY > 0 ? -0.1 : 0.1
-  zoom.value = Math.max(0.5, Math.min(5, zoom.value + delta))
+  zoom.value = Math.max(0.5, Math.min(5, Math.round((zoom.value + delta) * 10) / 10))
+  if (!isZoomed.value) panX.value = panY.value = 0
 }
 
 function onImageClick() {
-  if (isSwiping || panMoved) return
+  if (isSwiping || panMoved || isTransitioning.value) return
   if (isZoomed.value) {
     resetZoom()
   } else {
@@ -116,31 +128,31 @@ function onImageClick() {
 }
 
 function onPointerDown(e: PointerEvent) {
-  if (!isZoomed.value) return
-  isPanning.value = true
   panMoved = false
-  panStartX = e.clientX - panX.value
-  panStartY = e.clientY - panY.value
+  if (!isZoomed.value || !e.isPrimary || e.button !== 0) return
+  isPanning.value = true
+  panStartX = e.clientX
+  panStartY = e.clientY
+  panOriginX = panX.value
+  panOriginY = panY.value
   const el = e.currentTarget as HTMLElement
   el.setPointerCapture(e.pointerId)
 }
 
 function onPointerMove(e: PointerEvent) {
-  if (!isPanning.value) return
-  const dx = Math.abs(e.clientX - (panStartX + panX.value))
-  const dy = Math.abs(e.clientY - (panStartY + panY.value))
-  if (dx > 3 || dy > 3) panMoved = true
-  panX.value = e.clientX - panStartX
-  panY.value = e.clientY - panStartY
+  if (!isPanning.value || !e.isPrimary) return
+  const dx = e.clientX - panStartX
+  const dy = e.clientY - panStartY
+  if (Math.abs(dx) > 3 || Math.abs(dy) > 3) panMoved = true
+  const image = e.currentTarget as HTMLImageElement
+  const limitX = image.clientWidth * (zoom.value - 1) / 2
+  const limitY = image.clientHeight * (zoom.value - 1) / 2
+  panX.value = Math.max(-limitX, Math.min(limitX, panOriginX + dx))
+  panY.value = Math.max(-limitY, Math.min(limitY, panOriginY + dy))
 }
 
 function onPointerUp() {
   isPanning.value = false
-}
-
-function onStageClick() {
-  if (panMoved || isSwiping) return
-  onImageClick()
 }
 
 // ========== 触摸滑动 ==========
@@ -171,20 +183,17 @@ function onTouchMove(e: TouchEvent) {
   }
 }
 
-function onTouchEnd() {
-  if (!isSwiping || isTransitioning.value) {
-    touchOffset.value = 0
-    isSwiping = false
-    return
-  }
+function cancelSwipe() {
+  touchOffset.value = 0
+  isSwiping = false
+}
 
-  if (Math.abs(touchOffset.value) > SWIPE_THRESHOLD) {
+function onTouchEnd() {
+  if (isSwiping && Math.abs(touchOffset.value) > SWIPE_THRESHOLD) {
     if (touchOffset.value > 0) prev()
     else next()
   }
-
-  touchOffset.value = 0
-  isSwiping = false
+  cancelSwipe()
 }
 
 // ========== 图片预加载 ==========
@@ -202,104 +211,101 @@ function preloadAdjacent(index: number) {
   }
 }
 
-// ========== 键盘与生命周期 ==========
-function onKeydown(e: KeyboardEvent) {
-  if (!isOpen.value) return
-  if (e.key === 'Escape') close()
-  if (e.key === 'ArrowLeft') prev()
-  if (e.key === 'ArrowRight') next()
-}
-
-onMounted(() => window.addEventListener('keydown', onKeydown))
-onUnmounted(() => {
-  window.removeEventListener('keydown', onKeydown)
-  document.body.style.overflow = ''
-})
+onBeforeUnmount(close)
 </script>
 
 <template>
-  <div class="gallery-grid">
-    <div
-      v-for="(item, index) in props.items"
-      :key="index"
-      class="gallery-item"
-      @click="open(index)"
-    >
-      <div class="gallery-media">
-        <img :src="item.src" :alt="item.title" loading="lazy" />
-        <div class="gallery-overlay"></div>
-      </div>
-      <div class="gallery-caption">
-        <strong class="gallery-title">{{ item.title }}</strong>
-        <span class="gallery-desc">{{ item.desc }}</span>
-      </div>
+  <slot :open="open">
+    <div class="gallery-grid">
+      <button
+        v-for="(item, index) in props.items"
+        :key="index"
+        type="button"
+        class="gallery-item"
+        aria-haspopup="dialog"
+        @click="open(index)"
+      >
+        <span class="gallery-media">
+          <img :src="item.src" :alt="item.alt || item.title" loading="lazy" />
+          <span class="gallery-overlay"></span>
+        </span>
+        <span class="gallery-caption">
+          <strong class="gallery-title">{{ item.title }}</strong>
+          <span class="gallery-desc">{{ item.desc }}</span>
+        </span>
+      </button>
     </div>
-  </div>
+  </slot>
 
   <Teleport to="body">
-    <Transition name="lightbox">
-      <div v-if="isOpen" class="lightbox-overlay" @click.self="close">
-        <button class="lightbox-close" @click="close" aria-label="Close">✕</button>
+    <dialog
+      v-if="isOpen && current"
+      ref="dialog"
+      class="lightbox-overlay"
+      :aria-label="current.title"
+      @cancel.prevent="close"
+      @click.self="close"
+      @keydown.left.prevent="prev"
+      @keydown.right.prevent="next"
+    >
+      <button type="button" class="lightbox-close" autofocus @click="close" :aria-label="t('lightbox.close')">✕</button>
 
-        <div class="lightbox-main">
-          <div
-            class="lightbox-stage"
-            @wheel.prevent="onWheel"
-            @touchstart.passive="onTouchStart"
-            @touchmove="onTouchMove"
-            @touchend="onTouchEnd"
-            @touchcancel="onTouchEnd"
-          >
-            <img
-              v-if="prevIndex >= 0"
-              :src="props.items[prevIndex].src"
-              class="lightbox-img lightbox-img--leaving"
-              :class="direction > 0 ? 'slide-out-left' : 'slide-out-right'"
-              draggable="false"
-            />
-            <img
-              :key="activeIndex"
-              :src="props.items[activeIndex].src"
-              class="lightbox-img lightbox-img--current"
-              :class="{
-                'slide-in-right': isTransitioning && direction > 0,
-                'slide-in-left': isTransitioning && direction < 0,
-                'is-dragging': isPanning,
-              }"
-              :style="imgStyle"
-              @click="onStageClick"
-              @animationend="onTransitionEnd"
-              @pointerdown="onPointerDown"
-              @pointermove="onPointerMove"
-              @pointerup="onPointerUp"
-              @pointercancel="onPointerUp"
-              draggable="false"
-            />
-            <Transition name="nav-fade">
-              <button v-if="hasPrev" class="lightbox-nav lightbox-prev" @click.stop="prev" aria-label="Previous">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
-              </button>
-            </Transition>
-            <Transition name="nav-fade">
-              <button v-if="hasNext" class="lightbox-nav lightbox-next" @click.stop="next" aria-label="Next">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18" /></svg>
-              </button>
-            </Transition>
-          </div>
-
-          <div class="lightbox-controls">
-            <span class="lightbox-counter">{{ activeIndex + 1 }} / {{ props.items.length }}</span>
-            <span class="lightbox-zoom-label">{{ Math.round(zoom * 100) }}%</span>
-            <button class="lightbox-zoom-btn" @click="resetZoom" :disabled="zoom === 1">重置</button>
-          </div>
+      <div class="lightbox-main">
+        <div
+          class="lightbox-stage"
+          @click.self="close"
+          @wheel.prevent="onWheel"
+          @touchstart.passive="onTouchStart"
+          @touchmove="onTouchMove"
+          @touchend="onTouchEnd"
+          @touchcancel="cancelSwipe"
+        >
+          <img
+            v-if="props.items[prevIndex]"
+            :src="props.items[prevIndex].src"
+            alt=""
+            class="lightbox-img lightbox-img--leaving"
+            :class="direction > 0 ? 'slide-out-left' : 'slide-out-right'"
+            draggable="false"
+          />
+          <img
+            :key="activeIndex"
+            :src="current.src"
+            :alt="current.alt || current.title"
+            class="lightbox-img lightbox-img--current"
+            :class="{
+              'slide-in-right': isTransitioning && direction > 0,
+              'slide-in-left': isTransitioning && direction < 0,
+              'is-dragging': isPanning,
+            }"
+            :style="imgStyle"
+            @click="onImageClick"
+            @animationend="onTransitionEnd"
+            @pointerdown="onPointerDown"
+            @pointermove="onPointerMove"
+            @pointerup="onPointerUp"
+            @pointercancel="onPointerUp"
+            draggable="false"
+          />
         </div>
 
-        <div class="lightbox-info">
-          <strong>{{ props.items[activeIndex]?.title }}</strong>
-          <span>{{ props.items[activeIndex]?.desc }}</span>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-nav lightbox-prev" :aria-disabled="!hasPrev" @click="prev" :aria-label="t('lightbox.prev')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+          </button>
+          <span class="lightbox-counter">{{ activeIndex + 1 }} / {{ props.items.length }}</span>
+          <span class="lightbox-zoom-label">{{ Math.round(zoom * 100) }}%</span>
+          <button type="button" class="lightbox-zoom-btn" @click="resetZoom" :aria-disabled="zoom === 1">{{ t('lightbox.reset') }}</button>
+          <button type="button" class="lightbox-nav lightbox-next" :aria-disabled="!hasNext" @click="next" :aria-label="t('lightbox.next')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18" /></svg>
+          </button>
         </div>
       </div>
-    </Transition>
+
+      <div class="lightbox-info" aria-live="polite">
+        <strong>{{ current.title }}</strong>
+        <span>{{ current.desc }}</span>
+      </div>
+    </dialog>
   </Teleport>
 </template>
-

@@ -11,7 +11,9 @@ import BlogList from './components/BlogList.vue'
 import BackToTop from './components/BackToTop.vue'
 import LoadingBar from './components/LoadingBar.vue'
 import FloatingToc from './components/FloatingToc.vue'
-import LightboxGallery from './components/LightboxGallery.vue'
+import HomeHighlights from './components/HomeHighlights.vue'
+import ProjectGallery from './components/ProjectGallery.vue'
+import ProjectLinks from './components/ProjectLinks.vue'
 import './style/light.css'
 import './style/dark.css'
 import './style/index.css'
@@ -50,9 +52,11 @@ export default {
     })
   },
   // ========== 全局注册 ==========
-  // 全局注册 BlogList 组件，供 Markdown 中通过 <BlogList /> 调用
+  // 供三语 Markdown 页面使用
   enhanceApp({ app }) {
     app.component('BlogList', BlogList)
-    app.component('LightboxGallery', LightboxGallery)
+    app.component('HomeHighlights', HomeHighlights)
+    app.component('ProjectGallery', ProjectGallery)
+    app.component('ProjectLinks', ProjectLinks)
   },
 } satisfies Theme

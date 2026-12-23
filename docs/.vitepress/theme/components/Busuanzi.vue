@@ -1,104 +1,91 @@
-<template>
-</template>
-
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useData } from 'vitepress'
 import { useI18n } from '../composables/useI18n'
 
 const { frontmatter, site, theme } = useData()
 const { t } = useI18n()
+const mounted = ref(false)
+const showFooter = computed(() => mounted.value && frontmatter.value.layout === 'home'
+  && frontmatter.value.footer !== false && !!theme.value.footer)
+const counts = ref<{ pv: number; uv: number }>()
+let cancel: (() => void) | undefined
 
-// 组件名沿用 Busuanzi，但数据源可切换：
-// themeConfig.counterEndpoint 填了地址 → 自部署 Cloudflare Worker（见 docs/counter-worker.js）
-// 留空 → 回退到公共不蒜子服务
-const endpoint = ((theme.value as any).counterEndpoint as string | undefined || '').trim()
-
-// ========== 计数展示 ==========
-function formatText(sitePV: number, siteUV: number) {
-  return t('busuanzi.sitePV').replace('{count}', String(sitePV))
-    + '  |  '
-    + t('busuanzi.siteUV').replace('{count}', String(siteUV))
+function validCount(value: unknown): number | undefined {
+  const n = typeof value === 'string' && /^\d+$/.test(value) ? Number(value) : value
+  if (typeof n === 'number' && Number.isSafeInteger(n) && n > 0) return n
 }
 
-function inject(el: HTMLElement, text: string) {
-  el.textContent = text
+type CounterResponse = { site_pv?: unknown; site_uv?: unknown } | null
+
+function accept(data: CounterResponse) {
+  const pv = validCount(data?.site_pv)
+  const uv = validCount(data?.site_uv)
+  if (!mounted.value || !pv || !uv) return false
+  counts.value = { pv, uv }
+  return true
 }
 
-function waitForFooter(cb: () => void) {
-  if (document.querySelector('.VPFooter .container')) {
-    cb()
-    return
-  }
-  const timer = setInterval(() => {
-    if (document.querySelector('.VPFooter .container')) {
-      clearInterval(timer)
-      cb()
-    }
-  }, 50)
-  setTimeout(() => clearInterval(timer), 5000)
-}
-
-// 当前页面路径（去掉 base），用于 worker 的按页计数
-function currentPagePath(): string {
-  const base = site.value.base || '/'
-  const path = window.location.pathname
-  return (path.startsWith(base) ? path.slice(base.length - 1) : path) || '/'
-}
-
-// ========== 数据源 ==========
-async function loadFromWorker(el: HTMLElement) {
-  const url = `${endpoint}?page=${encodeURIComponent(currentPagePath())}`
-  const signal = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(5000) : undefined
-  const res = await fetch(url, { signal })
-  if (!res.ok) throw new Error(`counter request failed: ${res.status}`)
-  const data = await res.json()
-  inject(el, formatText(data.site_pv ?? 0, data.site_uv ?? 0))
-}
-
-function loadFromBusuanzi(el: HTMLElement) {
-  const cb = 'BusuanziCallback_' + Math.floor(1099511627776 * Math.random())
-  const timeout = setTimeout(() => { (window as any)[cb] = undefined }, 8000)
-
-  ;(window as any)[cb] = (data: any) => {
-    clearTimeout(timeout)
-    inject(el, formatText(data.site_pv ?? 0, data.site_uv ?? 0))
-    ;(window as any)[cb] = undefined
-  }
-
+function loadBusuanzi() {
+  const name = 'BusuanziCallback_' + Math.floor(1099511627776 * Math.random())
   const script = document.createElement('script')
-  script.async = true
+  const timeout = window.setTimeout(cleanup, 8000)
+  function cleanup() {
+    window.clearTimeout(timeout)
+    Reflect.deleteProperty(window, name)
+    script.remove()
+  }
+
+  cancel = cleanup
+  Reflect.set(window, name, (data: CounterResponse) => {
+    cleanup()
+    accept(data)
+  })
+  script.onerror = cleanup
   script.referrerPolicy = 'no-referrer-when-downgrade'
-  script.src = `//busuanzi.ibruce.info/busuanzi?jsonpCallback=${cb}`
+  script.src = `https://busuanzi.ibruce.info/busuanzi?jsonpCallback=${name}`
   document.head.appendChild(script)
 }
 
-// ========== 生命周期 ==========
-onMounted(() => {
-  if (frontmatter.value.layout !== 'home') return
-
-  waitForFooter(async () => {
-    const container = document.querySelector('.VPFooter .container')!
-    let el = container.querySelector('.busuanzi-in-footer') as HTMLElement
-    if (!el) {
-      el = document.createElement('div')
-      el.className = 'busuanzi-in-footer'
-      container.appendChild(el)
+async function loadCounts() {
+  const endpoint = theme.value.counterEndpoint?.trim()
+  if (endpoint) {
+    const controller = new AbortController()
+    const timeout = window.setTimeout(() => controller.abort(), 5000)
+    cancel = () => {
+      window.clearTimeout(timeout)
+      controller.abort()
     }
-
-    inject(el, formatText(0, 0))
-
-    if (!endpoint) {
-      loadFromBusuanzi(el)
-      return
-    }
-
     try {
-      await loadFromWorker(el)
+      const url = new URL(endpoint, window.location.href)
+      const path = window.location.pathname
+      const base = site.value.base
+      url.searchParams.set('page', path.startsWith(base) ? path.slice(base.length - 1) : path)
+      const res = await fetch(url, { signal: controller.signal })
+      if (res.ok && accept(await res.json())) return
     } catch {
-      // worker 不可用时回退到公共服务，避免整块统计消失
-      loadFromBusuanzi(el)
+      // Worker 无响应或返回了无效数据时，回退到公共服务。
+    } finally {
+      window.clearTimeout(timeout)
     }
-  })
+  }
+  if (mounted.value) loadBusuanzi()
+}
+
+// 首次进入首页才请求，之后站内切页与语言切换共用同一份计数。
+watch(showFooter, loadCounts, { once: true, flush: 'post' })
+onMounted(() => { mounted.value = true })
+onBeforeUnmount(() => {
+  mounted.value = false
+  cancel?.()
 })
 </script>
+
+<template>
+  <Teleport v-if="showFooter && counts" defer to=".VPFooter .container">
+    <div class="busuanzi-in-footer">
+      {{ t('busuanzi.sitePV', { count: counts.pv }) }} |
+      {{ t('busuanzi.siteUV', { count: counts.uv }) }}
+    </div>
+  </Teleport>
+</template>

@@ -57,6 +57,7 @@ const RSS: RSSOptions = {
 }
 
 import { LOCALE_DATA, buildLocaleConfig } from './i18n'
+import { projects } from './theme/projects'
 
 export default defineConfig({
   // ========== 站点基础配置 ==========
@@ -79,10 +80,8 @@ export default defineConfig({
   // ========== Head 标签 ==========
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${BASE}favicon.svg` }],
-    ['link', { rel: 'preload', as: 'image', href: 'https://github.com/100pangci.png' }],
     ['link', { rel: 'alternate', type: 'application/rss+xml', title: "Ywpc's Blog RSS", href: `${BASE}feed.xml` }],
     ['meta', { name: 'theme-color', content: '#e95295' }],
-    ['script', {}, `document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.VPFeature').forEach(function(c){c.addEventListener('mousemove',function(n){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(n.clientX-r.left)/r.width*100+'%');c.style.setProperty('--my',(n.clientY-r.top)/r.height*100+'%')})})});`],
   ],
 
   // ========== 每页 SEO 标签（canonical + Open Graph） ==========
@@ -96,6 +95,9 @@ export default defineConfig({
     const ogDescription = (post?.description || pageData.description || description || '').slice(0, 200)
 
     return [
+      ...(fm.layout === 'home' && fm.hero?.image?.src
+        ? [['link', { rel: 'preload', as: 'image', href: fm.hero.image.src }] as ['link', Record<string, string>]]
+        : []),
       ['link', { rel: 'canonical', href: url }],
       ['meta', { property: 'og:type', content: fm.blogPost ? 'article' : 'website' }],
       ['meta', { property: 'og:site_name', content: "Ywpc's Blog" }],
@@ -165,6 +167,21 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        // 作品页是 Vue 组件，本地搜索只读取 Markdown。用相同数据生成索引及卡片锚点。
+        _render(src, env, md) {
+          const site = LOCALE_DATA.find(d => env.relativePath === d.key + '/gallery/index.md')
+          const html = md.render(src, env)
+          if (env.frontmatter?.search === false) return ''
+          if (site) {
+            const headings = projects.map(p =>
+              '## ' + p.name + ' {#' + p.name.toLowerCase() + '}\n\n' +
+              p.description[site.key] + ' ' + p.stack.join(' ')
+            )
+            return md.render('# ' + env.frontmatter?.title + ' {#projects}\n\n' +
+              env.frontmatter?.description + '\n\n' + headings.join('\n\n'), env)
+          }
+          return html
+        },
         locales: Object.fromEntries(LOCALE_DATA.map(d => [d.key, {
           translations: {
             button: { buttonText: d.search.buttonText, buttonAriaLabel: d.search.buttonAriaLabel },

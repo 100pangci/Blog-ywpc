@@ -146,4 +146,5 @@ onUnmounted(() => {
 })
 </script>
 
-<template></template>
+<!-- 空模板在 SSR 时没有占位节点，客户端会错位复用下一个组件。 -->
+<template><slot /></template>

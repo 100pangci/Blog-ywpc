@@ -5,42 +5,34 @@ comment: false
 
 # 私について
 
-**ywpc** と申します。「百分百原味胖次（100% 元味パンツ）」から「**原味胖次**」を取った略称です。
+**ywpc** と申します。ハンドルネーム「百分百原味胖次」のうち、**原味胖次** のピンインの頭文字を並べると ywpc になります。
 
-普段は Linux、Android、コンテナ、ネットワーク、オープンソースプロジェクト、AI エージェント、そしてギャルゲー漢化（中国語翻訳）関連ツールなどを主にいじっています。
+『セヴンデイズ あなたとすごす七日間』の Steam 版向けに、2021 年に中国語化パッチのテスト移植版を、2025 年に完全版を公開しました。[翻訳や画像編集、移植](#ギャルゲーコミュニティ経験)に携わるほか、[vn_patch](#vn-patch) で中国語化パッチを保存・公開しています。
+
+普段は Linux、Android、コンテナ、ネットワーク、AI エージェントをいじったり、自宅の NAS 向けにツールを作ったりしています。
 
 ## GitHub プロジェクト
 
-以下は [GitHub プロフィール](https://github.com/100pangci)でピン留め、または最近メンテナンスしている主なプロジェクトです。最新の一覧はプロフィールをご覧ください。
+<span id="プロフィールのピン留め"></span>[作品一覧を見る](/ja/gallery/) · [GitHub プロフィール](https://github.com/100pangci)
 
-### プロフィールのピン留め
-
-* [PaperVaultQR](https://github.com/100pangci/PaperVaultQR)：データを印刷可能な QR コードに分割し、紙のオフラインバックアップを作成・スキャン画像から復元します。
-* [mpvKt](https://github.com/100pangci/mpvKt)：関連ライブラリの [mpv-android](https://github.com/100pangci/mpv-android) を基盤に Jetpack Compose で構築した、継続メンテナンス中の Android プレイヤーのフォークです。
-* [Noxfold-Sync](https://github.com/100pangci/Noxfold-Sync)：Syncthing-Fork から派生した Android ファイル同期アプリです。UI とサービス層を大幅に再構築しています。
-* [「提問の智慧」Galgame 版](https://github.com/GalGame-Work/How-To-Ask-Questions-The-Smart-Way-Galgame)：Galgame コミュニティ向けに編集した、技術的な質問のガイドです。
-* [vn_patch](https://github.com/GalGame-Work/vn_patch)：ビジュアルノベル中国語パッチの旧作アーカイブです。
-* [Binary-Patcher-Rs](https://github.com/100pangci/Binary-Patcher-Rs)：Rust 製のクロスプラットフォーム・バイナリパッチツール。ファイル／ディレクトリのパッチ、検証、ロールバックに対応します。
+<ProjectLinks />
 
 ### その他の主なプロジェクト
 
-* [XFS-for-Windows](https://github.com/100pangci/XFS-for-Windows)：Windows ネイティブの XFS v5 ツールキットです。フォーマットと読み取りに加え、実験的なトランザクション書き込みと内部ジャーナルの復旧に対応します（C++20、WinFsp）。
-* [Syncthing-for-magisk](https://github.com/100pangci/Syncthing-for-magisk)：メンテナンスを再開した Magisk モジュールです。Syncthing を Android のバックグラウンドシステムサービスとして実行し、起動時の自動開始、複数 ABI、最新安定版への追従に対応します。
-* [EfuSeek](https://github.com/100pangci/EfuSeek)：Everything の `.efu` ファイル一覧を、ディスクや NAS を走査せずに検索する Linux ネイティブアプリです。
-* [VNventory](https://github.com/100pangci/VNventory)：Galgame / Visual Novel の実物コレクションについて、版・所持数・購入費用を管理する Android アプリです。
-* [VNDB-GUI-Rs](https://github.com/100pangci/VNDB-GUI-Rs)：VNDB を検索して、ビジュアルノベルのファイル名を整形・生成するデスクトップツールです。
-* [DateNote-Weii](https://github.com/100pangci/DateNote-Weii)：自然言語での予定入力、カレンダー表示、期限通知に対応する Android スケジュールアプリです。
-* [Fedora-NAS-Config](https://github.com/100pangci/Fedora-NAS-Config)：Fedora Server NAS の設定スナップショットと運用自動化スクリプトです。
-* [Translater-Helper](https://github.com/100pangci/Translater-Helper)：LLM API を利用したデスクトップ翻訳・語彙・文法解析ツールです。
-* [open-webui-pure](https://github.com/100pangci/open-webui-pure)：SQLite を標準ストレージとする、軽量セルフホスト向け Open WebUI フォークです。
-* [Usage-Widget](https://github.com/100pangci/Usage-Widget)：プラグイン対応のデスクトップウィジェット。AI の利用量やシステム状態を確認できます。
+* **ギャルゲーコミュニティ**　[vn_patch](https://github.com/GalGame-Work/vn_patch) · [Binary-Patcher-Rs](https://github.com/100pangci/Binary-Patcher-Rs) · [質問のしかた（Galgame 版）](https://github.com/GalGame-Work/How-To-Ask-Questions-The-Smart-Way-Galgame)
+* **ゲームの収集・整理**　[VNventory](https://github.com/100pangci/VNventory) · [VNDB-GUI-Rs](https://github.com/100pangci/VNDB-GUI-Rs)
+* **Android アプリとサービス**　[mpvKt](https://github.com/100pangci/mpvKt) · [mpv-android](https://github.com/100pangci/mpv-android) · [Syncthing-for-magisk](https://github.com/100pangci/Syncthing-for-magisk) · [DateNote-Weii](https://github.com/100pangci/DateNote-Weii)
+* **ストレージとバックアップ**　[XFS-for-Windows](https://github.com/100pangci/XFS-for-Windows) · [Fedora-NAS-Config](https://github.com/100pangci/Fedora-NAS-Config) · [PaperVaultQR](https://github.com/100pangci/PaperVaultQR)
+* **AI とセルフホスティング**　[Translater-Helper](https://github.com/100pangci/Translater-Helper) · [open-webui-pure](https://github.com/100pangci/open-webui-pure)
 
 ### メンテナンス終了 / アーカイブ
 
-* Binary-Patcher
-* VNDB-GUI
+* [EfuSeek](https://github.com/100pangci/EfuSeek)
+* [Usage-Widget](https://github.com/100pangci/Usage-Widget)
+* [Binary-Patcher](https://github.com/100pangci/Binary-Patcher)
+* [VNDB-GUI](https://github.com/100pangci/VNDB-GUI)
 * GitHub-Stars-Release-Watcher
-* Terminal-Raytracer
+* [Terminal-Raytracer](https://github.com/100pangci/Terminal-Raytracer)
 
 ---
 
