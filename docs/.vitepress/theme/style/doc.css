@@ -20,7 +20,8 @@
 }
 
 .vp-doc a {
-  text-decoration: none;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
   transition: color 0.2s;
 }
 
@@ -42,7 +43,7 @@
 
 .vp-doc table {
   border-radius: 12px;
-  overflow: hidden;
+  overflow-x: auto;
   box-shadow: 0 2px 16px var(--vp-c-shadow-xs);
 }
 

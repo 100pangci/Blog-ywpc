@@ -4,15 +4,6 @@
 
 /* ---------- Mobile Adaptations ---------- */
 @media (max-width: 960px) {
-  .VPFeatures .container {
-    padding: 0 16px 16px;
-    gap: 16px !important;
-  }
-
-  .VPFeature {
-    border-radius: 14px;
-  }
-
   .vp-doc {
     font-size: 15px;
   }
@@ -24,7 +15,7 @@
   }
 
   .vp-doc div[class*="language-"] {
-    margin: 16px 16px !important;
+    margin: 16px 0 !important;
   }
 
   .VPFooter .container {

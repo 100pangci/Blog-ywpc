@@ -5,42 +5,34 @@ comment: false
 
 # 关于我
 
-我是 **ywpc**，是“百分百原味胖次”取“**原味胖次**”后的缩写。
+我是 **ywpc**，名字取自网名「百分百原味胖次」后四个字的拼音首字母。
 
-平时主要折腾 Linux、Android、容器、网络、开源项目、AI Agent，以及 Galgame 汉化相关工具。
+2021 年，我发布了《7days-与你共度的七日间》Steam 版的测试移植汉化补丁。2025 年，完整版也发布了。这些年我参与过[翻译、修图和移植](#旮旯圈经历)，也一直在 [vn_patch](#vn-patch) 归档汉化补丁。
+
+平时我还折腾 Linux、Android、容器、网络和 AI Agent，也给自己的 NAS 写工具。
 
 ## GitHub 项目
 
-以下是我在 [GitHub 主页](https://github.com/100pangci)置顶或近期维护的代表项目，完整列表以主页为准。
+<span id="主页置顶"></span>[浏览作品集](/zh/gallery/) · [GitHub 主页](https://github.com/100pangci)
 
-### 主页置顶
-
-* [PaperVaultQR](https://github.com/100pangci/PaperVaultQR)：将数据编码为二维码并排版打印，方便制作离线纸质冷备份，也支持从扫描图片恢复。
-* [mpvKt](https://github.com/100pangci/mpvKt)：基于配套的 [mpv-android](https://github.com/100pangci/mpv-android) 并使用 Jetpack Compose 构建的 Android 播放器维护分支。
-* [Noxfold-Sync](https://github.com/100pangci/Noxfold-Sync)：由 Syncthing-Fork 演变而来的 Android 文件同步应用，在此基础上重构了界面与服务层。
-* [提问的智慧 · Galgame 版](https://github.com/GalGame-Work/How-To-Ask-Questions-The-Smart-Way-Galgame)：面向 Galgame 社区整理的技术提问指南。
-* [vn_patch](https://github.com/GalGame-Work/vn_patch)：视觉小说汉化补丁遗产归档仓库。
-* [Binary-Patcher-Rs](https://github.com/100pangci/Binary-Patcher-Rs)：使用 Rust 编写的跨平台二进制补丁工具，支持文件及目录补丁、校验与回滚。
+<ProjectLinks />
 
 ### 其他代表项目
 
-* [XFS-for-Windows](https://github.com/100pangci/XFS-for-Windows)：面向 Windows 的 XFS v5 工具，包含格式化与读取功能，以及实验性的事务写入和内部日志恢复（C++20、WinFsp）。
-* [Syncthing-for-magisk](https://github.com/100pangci/Syncthing-for-magisk)：重新恢复维护的 Magisk 模块，让 Syncthing 作为 Android 后台系统服务运行，支持开机自启、多架构和自动跟进最新正式版。
-* [EfuSeek](https://github.com/100pangci/EfuSeek)：Linux 原生桌面应用，用于搜索 Everything 的 `.efu` 文件列表，不扫描实际磁盘或 NAS。
-* [VNventory](https://github.com/100pangci/VNventory)：Android Galgame / Visual Novel 实体收藏管理应用，记录具体版本、盒数与购买成本。
-* [VNDB-GUI-Rs](https://github.com/100pangci/VNDB-GUI-Rs)：查询 VNDB 并生成规范化视觉小说文件名的桌面工具。
-* [DateNote-Weii](https://github.com/100pangci/DateNote-Weii)：支持自然语言录入、日历查看和到期提醒的 Android 个人排期应用。
-* [Fedora-NAS-Config](https://github.com/100pangci/Fedora-NAS-Config)：Fedora Server NAS 配置快照与运维自动化脚本。
-* [Translater-Helper](https://github.com/100pangci/Translater-Helper)：基于大模型 API 的桌面翻译与词汇、语法解析工具。
-* [open-webui-pure](https://github.com/100pangci/open-webui-pure)：面向轻量自托管场景、以 SQLite 为默认存储的 Open WebUI 分支。
-* [Usage-Widget](https://github.com/100pangci/Usage-Widget)：带插件系统的桌面悬浮小部件，用于查看 AI 用量和系统状态。
+* **Galgame 社区**　[vn_patch](https://github.com/GalGame-Work/vn_patch) · [Binary-Patcher-Rs](https://github.com/100pangci/Binary-Patcher-Rs) · [提问的智慧 · Galgame 版](https://github.com/GalGame-Work/How-To-Ask-Questions-The-Smart-Way-Galgame)
+* **游戏收藏与整理**　[VNventory](https://github.com/100pangci/VNventory) · [VNDB-GUI-Rs](https://github.com/100pangci/VNDB-GUI-Rs)
+* **Android 应用与服务**　[mpvKt](https://github.com/100pangci/mpvKt) · [mpv-android](https://github.com/100pangci/mpv-android) · [Syncthing-for-magisk](https://github.com/100pangci/Syncthing-for-magisk) · [DateNote-Weii](https://github.com/100pangci/DateNote-Weii)
+* **存储与备份**　[XFS-for-Windows](https://github.com/100pangci/XFS-for-Windows) · [Fedora-NAS-Config](https://github.com/100pangci/Fedora-NAS-Config) · [PaperVaultQR](https://github.com/100pangci/PaperVaultQR)
+* **AI 与自托管**　[Translater-Helper](https://github.com/100pangci/Translater-Helper) · [open-webui-pure](https://github.com/100pangci/open-webui-pure)
 
 ### 已停止维护 / 归档
 
-* Binary-Patcher
-* VNDB-GUI
+* [EfuSeek](https://github.com/100pangci/EfuSeek)
+* [Usage-Widget](https://github.com/100pangci/Usage-Widget)
+* [Binary-Patcher](https://github.com/100pangci/Binary-Patcher)
+* [VNDB-GUI](https://github.com/100pangci/VNDB-GUI)
 * GitHub-Stars-Release-Watcher
-* Terminal-Raytracer
+* [Terminal-Raytracer](https://github.com/100pangci/Terminal-Raytracer)
 
 ---
 

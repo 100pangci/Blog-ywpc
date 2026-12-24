@@ -41,11 +41,13 @@ html.dark {
 
 /* ---------- Glass Effect ---------- */
 .Layout {
+  background-color: rgba(255,255,255,.33);
   backdrop-filter: blur(16px) saturate(120%);
   -webkit-backdrop-filter: blur(16px) saturate(120%);
 }
 
 .dark .Layout {
+  background-color: rgba(12,14,26,.26);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
 }
@@ -54,6 +56,11 @@ html.dark {
   backdrop-filter: blur(16px) saturate(120%);
   -webkit-backdrop-filter: blur(16px) saturate(120%);
   background-color: transparent !important;
+}
+
+/* Keep text readable over the wallpaper and scrolling content. */
+.VPNavBar:not(.top) {
+  background-color: var(--vp-nav-screen-bg-color) !important;
 }
 
 .dark .VPNavBar {

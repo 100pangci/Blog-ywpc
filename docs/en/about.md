@@ -5,42 +5,34 @@ comment: false
 
 # About Me
 
-I am **ywpc**, an abbreviation of "**YuanWeiPangCi**" (Original Flavor Panties), taken from "100% Original Flavor Panties".
+I'm **ywpc**. My handle comes from the initials of **Yuan Wei Pang Ci** (原味胖次, “Original Flavor Panties”), the last four characters of my nickname 百分百原味胖次.
 
-I usually spend my time tinkering with Linux, Android, containers, networking, open-source projects, AI agents, and tools related to Galgame Chinese fan translation.
+In 2021, I released a test port of a Chinese translation patch for the Steam edition of *Seven Days*. The full port followed in 2025. I've also worked on [translations, graphics, and ports](#galgame-community-experience) and maintain the [vn_patch](#vn-patch) archive.
+
+I tinker with Linux, Android, containers, networking, and AI agents, and I build tools for my NAS.
 
 ## GitHub Projects
 
-Here are selected projects pinned or recently maintained on my [GitHub profile](https://github.com/100pangci). See the profile for the full and up-to-date list.
+<span id="pinned-on-my-profile"></span>[Browse my projects](/en/gallery/) · [GitHub profile](https://github.com/100pangci)
 
-### Pinned on my profile
-
-* [PaperVaultQR](https://github.com/100pangci/PaperVaultQR): Encodes data as printable QR codes for offline paper backups, and restores it from scanned images.
-* [mpvKt](https://github.com/100pangci/mpvKt): A maintained Android player fork based on the companion [mpv-android](https://github.com/100pangci/mpv-android) library and built with Jetpack Compose.
-* [Noxfold-Sync](https://github.com/100pangci/Noxfold-Sync): An Android syncing app evolved from Syncthing-Fork, with its UI and service layer substantially rewritten.
-* [How To Ask Questions the Smart Way — Galgame Edition](https://github.com/GalGame-Work/How-To-Ask-Questions-The-Smart-Way-Galgame): A technical-question guide adapted for the Galgame community.
-* [vn_patch](https://github.com/GalGame-Work/vn_patch): An archive of legacy visual novel translation patches.
-* [Binary-Patcher-Rs](https://github.com/100pangci/Binary-Patcher-Rs): A cross-platform binary patching tool written in Rust, with file and directory workflows, verification, and rollback.
+<ProjectLinks />
 
 ### Other selected projects
 
-* [XFS-for-Windows](https://github.com/100pangci/XFS-for-Windows): A native Windows toolkit for XFS v5 with formatting and reading, plus experimental transactional writing and internal-journal recovery (C++20, WinFsp).
-* [Syncthing-for-magisk](https://github.com/100pangci/Syncthing-for-magisk): A revived Magisk module that runs Syncthing as a background Android system service, with boot startup, multi-ABI support, and builds that track the latest stable release.
-* [EfuSeek](https://github.com/100pangci/EfuSeek): A native Linux desktop app for searching Everything `.efu` file lists without scanning the disks or NAS themselves.
-* [VNventory](https://github.com/100pangci/VNventory): An Android collection manager for physical Galgame / visual novel editions, copies, and purchase costs.
-* [VNDB-GUI-Rs](https://github.com/100pangci/VNDB-GUI-Rs): A desktop tool that queries VNDB and generates standardized visual novel filenames.
-* [DateNote-Weii](https://github.com/100pangci/DateNote-Weii): An Android personal planner with natural-language entry, calendar views, and reminders.
-* [Fedora-NAS-Config](https://github.com/100pangci/Fedora-NAS-Config): Configuration snapshots and maintenance automation for a Fedora Server NAS.
-* [Translater-Helper](https://github.com/100pangci/Translater-Helper): A desktop LLM-powered translation, vocabulary, and grammar assistant.
-* [open-webui-pure](https://github.com/100pangci/open-webui-pure): A lightweight Open WebUI fork for self-hosting, with SQLite as the default storage.
-* [Usage-Widget](https://github.com/100pangci/Usage-Widget): A desktop widget with a plugin system for tracking AI usage and system stats.
+* **Visual novel community** [vn_patch](https://github.com/GalGame-Work/vn_patch) · [Binary-Patcher-Rs](https://github.com/100pangci/Binary-Patcher-Rs) · [How to Ask Questions the Smart Way (Galgame Edition)](https://github.com/GalGame-Work/How-To-Ask-Questions-The-Smart-Way-Galgame)
+* **Game collections** [VNventory](https://github.com/100pangci/VNventory) · [VNDB-GUI-Rs](https://github.com/100pangci/VNDB-GUI-Rs)
+* **Android apps and services** [mpvKt](https://github.com/100pangci/mpvKt) · [mpv-android](https://github.com/100pangci/mpv-android) · [Syncthing-for-magisk](https://github.com/100pangci/Syncthing-for-magisk) · [DateNote-Weii](https://github.com/100pangci/DateNote-Weii)
+* **Storage and backups** [XFS-for-Windows](https://github.com/100pangci/XFS-for-Windows) · [Fedora-NAS-Config](https://github.com/100pangci/Fedora-NAS-Config) · [PaperVaultQR](https://github.com/100pangci/PaperVaultQR)
+* **AI and self-hosting** [Translater-Helper](https://github.com/100pangci/Translater-Helper) · [open-webui-pure](https://github.com/100pangci/open-webui-pure)
 
 ### Discontinued / Archived
 
-* Binary-Patcher
-* VNDB-GUI
+* [EfuSeek](https://github.com/100pangci/EfuSeek)
+* [Usage-Widget](https://github.com/100pangci/Usage-Widget)
+* [Binary-Patcher](https://github.com/100pangci/Binary-Patcher)
+* [VNDB-GUI](https://github.com/100pangci/VNDB-GUI)
 * GitHub-Stars-Release-Watcher
-* Terminal-Raytracer
+* [Terminal-Raytracer](https://github.com/100pangci/Terminal-Raytracer)
 
 ---
 

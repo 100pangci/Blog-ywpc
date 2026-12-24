@@ -196,7 +196,17 @@ themeConfig: {
 }
 ```
 
-> Worker 返回 JSON，也兼容 `?jsonpCallback=`；请求失败时会自动回退到不蒜子，填错地址不会让统计块消失。
+> Worker 返回 JSON，也兼容 `?jsonpCallback=`；请求失败时会自动回退到不蒜子，无有效数据时隐藏统计，避免展示零值占位。
+
+## 维护作品集
+
+修改 [projects.ts](docs/.vitepress/theme/projects.ts) 即可同步三语作品页、首页精选和关于页。数组前三项用于精选。每个项目包含仓库路径、分类、技术栈和中英日简介。站内搜索也使用这份数据，支持通过项目名和技术关键词定位到卡片。
+
+截图是可选的。把原图放在 `docs/public/images/projects/`，填写文件名和三语图注。竖屏截图设置 `portrait: true`。图片随站点构建，访客无需访问 GitHub 图片服务就能查看项目截图。
+
+构建完成后，可使用 Node.js 24 运行 `node --test tests/projects.test.mjs`，核对三语静态页面中的项目链接、锚点、精选项目与图片资源。
+
+当前截图来自 [Chromorph](https://github.com/100pangci/Chromorph/blob/b2fad77ac4450f6a67e5fee8c15a785b431601c8/artifacts/g7-extensions-overflow-menu.png)、[TeleVault](https://github.com/100pangci/TeleVault/blob/4a139a9502969162da733a555187ce4bf1142cb1/docs/webui/daily-overview-light.webp)、[Noxfold-Sync](https://github.com/100pangci/Noxfold-Sync/blob/598cfa77f0aac8e3e6cb4afff5f3f07cda065508/docs/screenshots/noxfold-showcase-status.jpg)、[PaperVaultQR](https://github.com/100pangci/PaperVaultQR/blob/5944949756f03bf0b73bca66b0cfee552bfdd049/Picture/PaperVaultQR_zh_cn.png) 的公开仓库。TeleVault 截图使用演示数据。
 
 ## 主题架构
 
@@ -210,6 +220,7 @@ docs/.vitepress/
 ├── types/                   # 虚拟模块 / themeConfig 的类型声明
 └── theme/
     ├── index.ts             # 入口，注册 doc-before / doc-after 插槽
+    ├── projects.ts          # 三语作品集和截图元数据
     ├── style/
     │   ├── index.css            # 桶文件，导入以下所有 CSS
     │   ├── light.css            # 浅色主题 CSS 变量
@@ -218,7 +229,7 @@ docs/.vitepress/
     │   ├── base.css             # 基础/重置/滚动条/毛玻璃/内容区
     │   ├── nav-screen.css       # 移动端导航屏 + 语言选择器
     │   ├── hero.css             # 主页 Hero 区
-    │   ├── features.css         # 特性卡片
+    │   ├── features.css         # 首页精选、作品卡片和分类筛选
     │   ├── buttons.css          # 按钮
     │   ├── doc.css              # 排版/自定义块/图片/表格/代码块
     │   ├── sidebar.css          # 侧边栏
@@ -255,7 +266,7 @@ docs/.vitepress/
 
 1. `theme/index.ts` 通过 `doc-before` 插槽检测 `frontmatter.blogPost === true`
 2. 匹配到时渲染 `BlogPostMeta`（面包屑、标题、标签等）—— SSR 直接输出静态 HTML
-3. `doc-after` 插槽追加 `BlogPostNav`（上下篇）+ 计数器 + Giscus 评论
+3. `doc-after` 插槽追加 `BlogPostNav`（上下篇）+ Giscus 评论
 
 ## 功能
 
@@ -266,7 +277,7 @@ docs/.vitepress/
 - RSS 订阅 (`/feed.xml`)
 - Sitemap 自动生成 + `robots.txt`
 - 每页 Open Graph / canonical 标签
-- 图片画廊
+- 三语作品集、分类筛选、截图灯箱和项目搜索
 - Markdown 任务列表 (`- [ ]`)
 - 浮动目录（文章页自动生成，随滚动高亮当前位置）
 - 回到顶部按钮（右下角浮动）
