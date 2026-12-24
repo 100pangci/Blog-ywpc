@@ -4,14 +4,14 @@ import type { Project } from '../projects'
 import ProjectIcon from './ProjectIcon.vue'
 
 defineProps<{ project: Project }>()
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 </script>
 
 <template>
-  <article class="project-card" :data-category="project.category">
+  <article class="project-card" :data-category="project.category" :data-compact="!project.screenshot || undefined">
     <div class="project-body">
       <div class="project-heading">
-        <span class="project-icon"><ProjectIcon :name="project.name" /></span>
+        <span class="project-icon"><ProjectIcon :name="project.name" :category="project.category" /></span>
         <h3>
           <a :href="'https://github.com/' + project.repo" target="_blank" rel="noopener noreferrer">
             {{ project.name }}
@@ -24,6 +24,9 @@ const { locale } = useI18n()
       </div>
       <p>{{ project.description[locale] }}</p>
       <ul class="project-stack">
+        <li v-if="project.repo.startsWith('GalGame-Work/')" class="project-label">GalGame-Work</li>
+        <li v-if="project.upstream" class="project-label">Fork<span class="visually-hidden"> · {{ project.upstream }}</span></li>
+        <li v-if="project.archived" class="project-label">{{ t('projects.archived') }}</li>
         <li v-for="term in project.stack" :key="term">{{ term }}</li>
       </ul>
     </div>

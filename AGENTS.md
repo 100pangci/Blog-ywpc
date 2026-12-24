@@ -69,7 +69,8 @@ docs/                           # VitePress root
   - 列表页（`posts/index.md`、`life/index.md`）与 `about.md`：不经过 `BlogPostMeta`，需要自己写 `# 标题`
 - `published: false` → 列表隐藏；`comment: false` → 关闭单篇 Giscus
 - 多语言文章：`en/`、`ja/` 下同名文件，slug 一致；翻译参考 `TRANSLATION_PROMPT.md`
-- **gallery 页**：`<ProjectGallery />` 读取 `docs/.vitepress/theme/projects.ts`，可选截图由 `<LightboxGallery />` 展示。前三项同时展示在首页和关于页。项目名小写用作站内搜索定位的锚点。
+- **gallery 页**：`<ProjectGallery />` 读取 `docs/.vitepress/theme/projects.ts` 的公开仓库清单，可选截图由 `<LightboxGallery />` 展示。前三项作为首页精选。项目名小写用作站内搜索定位的锚点。
+- **关于页**：三语 `about.md` 保留手写项目履历和历史记录。已在 GitHub 项目部分直接链接的仓库标记 `inBiography: true`，其余仓库由 `<ProjectLinks />` 补齐。调整作品集时保留已有说明、时间线与锚点。
 
 ## Vite 特定
 

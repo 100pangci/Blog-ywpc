@@ -1,5 +1,7 @@
 <script setup lang="ts">
-defineProps<{ name: string }>()
+import type { Project } from '../projects'
+
+defineProps<{ name: string, category: Project['category'] }>()
 </script>
 
 <template>
@@ -72,6 +74,29 @@ defineProps<{ name: string }>()
       <path class="accent" fill="none" d="M16 10a3 3 0 0 1 3-3h19a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H28M29 20h8m-4-4v8" />
     </g>
 
+    <g v-else-if="category === 'games'">
+      <path d="M16 12h16q7 0 9 11l2 11q-1 8-8 3l-6-7H19l-6 7q-7 5-8-3L7 23q2-11 9-11Z" />
+      <path class="accent" d="M12 22h8m-4-4v8m14-3h1m3-4h1" stroke-width="3.5" />
+    </g>
+    <g v-else-if="category === 'vn'">
+      <path d="M24 13Q15 7 5 10v27q10-3 19 3 9-6 19-3V10q-10-3-19 3v27" />
+      <path class="accent" d="M12 18l6 1m-6 6 6 1M31 10v14l4-4 4 4V10" />
+    </g>
+    <g v-else-if="category === 'web'">
+      <circle cx="24" cy="24" r="18" />
+      <ellipse class="accent" cx="24" cy="24" rx="8" ry="18" />
+      <path d="M7 18h34M7 30h34" />
+    </g>
+    <g v-else-if="category === 'android'">
+      <rect x="12" y="5" width="24" height="38" rx="5" />
+      <path d="M21 10h6m-6 28h6" />
+      <path class="accent" d="M24 15l8 8-8 8-8-8z" />
+    </g>
+    <g v-else-if="category === 'nas'">
+      <rect x="6" y="8" width="36" height="14" rx="4" />
+      <rect x="6" y="26" width="36" height="14" rx="4" />
+      <path class="accent" d="M13 15h1m-1 18h1m12-18h9m-9 18h9" stroke-width="3" />
+    </g>
     <g v-else>
       <path d="m15 15-9 9 9 9m18-18 9 9-9 9" />
       <path class="accent" d="M28 8 20 40" />
