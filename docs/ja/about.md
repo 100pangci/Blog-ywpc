@@ -5,34 +5,51 @@ comment: false
 
 # 私について
 
-**ywpc** と申します。ハンドルネーム「百分百原味胖次」のうち、**原味胖次** のピンインの頭文字を並べると ywpc になります。
+**ywpc** と申します。ハンドルネーム「百分百原味胖次（100% 元味パンツ）」のうち、**原味胖次** のピンインの頭文字を並べると ywpc になります。
 
 『セヴンデイズ あなたとすごす七日間』の Steam 版向けに、2021 年に中国語化パッチのテスト移植版を、2025 年に完全版を公開しました。[翻訳や画像編集、移植](#ギャルゲーコミュニティ経験)に携わるほか、[vn_patch](#vn-patch) で中国語化パッチを保存・公開しています。
 
-普段は Linux、Android、コンテナ、ネットワーク、AI エージェントをいじったり、自宅の NAS 向けにツールを作ったりしています。
+普段は Linux、Android、コンテナ、ネットワーク、オープンソースプロジェクト、AI エージェントをいじったり、自宅の NAS やギャルゲーの漢化（中国語翻訳）に使うツールを作ったりしています。
 
 ## GitHub プロジェクト
 
-<span id="プロフィールのピン留め"></span>[作品一覧を見る](/ja/gallery/) · [GitHub プロフィール](https://github.com/100pangci)
+開発やメンテナンスに携わったプロジェクトをいくつか紹介します。ほかのプロジェクトは[作品一覧](/ja/gallery/)や [GitHub プロフィール](https://github.com/100pangci)からご覧ください。
 
-<ProjectLinks />
+### 過去のピン留めプロジェクト {#プロフィールのピン留め}
+
+* [PaperVaultQR](https://github.com/100pangci/PaperVaultQR)　データを印刷可能な QR コードに分割し、紙のオフラインバックアップを作成・スキャン画像から復元します。
+* [mpvKt](https://github.com/100pangci/mpvKt)　関連ライブラリの [mpv-android](https://github.com/100pangci/mpv-android) を基盤に Jetpack Compose で構築した、継続メンテナンス中の Android プレイヤーのフォークです。
+* [Noxfold-Sync](https://github.com/100pangci/Noxfold-Sync)　Syncthing-Fork から派生した Android ファイル同期アプリです。UI とサービス層を大幅に再構築しています。root 権限なしで端末間のフォルダを直接同期できます。
+* [「提問の智慧」Galgame 版](https://github.com/GalGame-Work/How-To-Ask-Questions-The-Smart-Way-Galgame)　Galgame コミュニティ向けに編集した、技術的な質問のガイドです。
+* [vn_patch](https://github.com/GalGame-Work/vn_patch)　ビジュアルノベル中国語パッチの旧作アーカイブです。
+* [Binary-Patcher-Rs](https://github.com/100pangci/Binary-Patcher-Rs)　Rust 製のクロスプラットフォーム・バイナリパッチツール。ファイル／ディレクトリのパッチ、検証、ロールバックに対応します。
 
 ### その他の主なプロジェクト
 
-* **ギャルゲーコミュニティ**　[vn_patch](https://github.com/GalGame-Work/vn_patch) · [Binary-Patcher-Rs](https://github.com/100pangci/Binary-Patcher-Rs) · [質問のしかた（Galgame 版）](https://github.com/GalGame-Work/How-To-Ask-Questions-The-Smart-Way-Galgame)
-* **ゲームの収集・整理**　[VNventory](https://github.com/100pangci/VNventory) · [VNDB-GUI-Rs](https://github.com/100pangci/VNDB-GUI-Rs)
-* **Android アプリとサービス**　[mpvKt](https://github.com/100pangci/mpvKt) · [mpv-android](https://github.com/100pangci/mpv-android) · [Syncthing-for-magisk](https://github.com/100pangci/Syncthing-for-magisk) · [DateNote-Weii](https://github.com/100pangci/DateNote-Weii)
-* **ストレージとバックアップ**　[XFS-for-Windows](https://github.com/100pangci/XFS-for-Windows) · [Fedora-NAS-Config](https://github.com/100pangci/Fedora-NAS-Config) · [PaperVaultQR](https://github.com/100pangci/PaperVaultQR)
-* **AI とセルフホスティング**　[Translater-Helper](https://github.com/100pangci/Translater-Helper) · [open-webui-pure](https://github.com/100pangci/open-webui-pure)
+* [Chromorph](https://github.com/100pangci/Chromorph)　Android 版の公式 Chrome に拡張機能を組み込む研究用プロトタイプ。実機で Stylus と Dark Reader の動作を確認しました。
+* [TeleVault](https://github.com/100pangci/TeleVault)　保存先のドライブが未接続でも、Telegram のファイルを NAS に一時保存。マウント後にまとめて承認し、コピーを検証してから一時ファイルを削除します。
+* [XFS-for-Windows](https://github.com/100pangci/XFS-for-Windows)　Windows ネイティブの XFS v5 ツールキットです。フォーマットと読み取りに加え、実験的なトランザクション書き込みと内部ジャーナルの復旧に対応します（C++20、WinFsp）。
+* [Syncthing-for-magisk](https://github.com/100pangci/Syncthing-for-magisk)　メンテナンスを再開した Magisk モジュールです。Syncthing を Android のバックグラウンドシステムサービスとして実行し、起動時の自動開始、複数 ABI、最新安定版への追従に対応します。
+* [EfuSeek](https://github.com/100pangci/EfuSeek)　Everything の `.efu` ファイル一覧を、ディスクや NAS を走査せずに検索する Linux ネイティブアプリです。（アーカイブ済み）
+* [VNventory](https://github.com/100pangci/VNventory)　Galgame / Visual Novel の実物コレクションについて、版・所持数・購入費用を管理する Android アプリです。
+* [VNDB-GUI-Rs](https://github.com/100pangci/VNDB-GUI-Rs)　VNDB を検索して、ビジュアルノベルのファイル名を整形・生成するデスクトップツールです。
+* [DateNote-Weii](https://github.com/100pangci/DateNote-Weii)　自然言語での予定入力、カレンダー表示、期限通知に対応する Android スケジュールアプリです。
+* [Fedora-NAS-Config](https://github.com/100pangci/Fedora-NAS-Config)　Fedora Server NAS の設定スナップショットと運用自動化スクリプトです。
+* [Translater-Helper](https://github.com/100pangci/Translater-Helper)　LLM API を利用したデスクトップ翻訳・語彙・文法解析ツールです。
+* [open-webui-pure](https://github.com/100pangci/open-webui-pure)　SQLite を標準ストレージとする、軽量セルフホスト向け Open WebUI フォークです。
+* [Usage-Widget](https://github.com/100pangci/Usage-Widget)　プラグイン対応のデスクトップウィジェット。AI の利用量やシステム状態を確認できます。（アーカイブ済み）
 
 ### メンテナンス終了 / アーカイブ
 
-* [EfuSeek](https://github.com/100pangci/EfuSeek)
-* [Usage-Widget](https://github.com/100pangci/Usage-Widget)
+* [Batch-Unpack](https://github.com/100pangci/Batch-Unpack)
 * [Binary-Patcher](https://github.com/100pangci/Binary-Patcher)
 * [VNDB-GUI](https://github.com/100pangci/VNDB-GUI)
 * GitHub-Stars-Release-Watcher
 * [Terminal-Raytracer](https://github.com/100pangci/Terminal-Raytracer)
+
+### その他の公開リポジトリ
+
+<ProjectLinks />
 
 ---
 

@@ -200,11 +200,13 @@ themeConfig: {
 
 ## 维护作品集
 
-修改 [projects.ts](docs/.vitepress/theme/projects.ts) 即可同步三语作品页、首页精选和关于页。数组前三项用于精选。每个项目包含仓库路径、分类、技术栈和中英日简介。站内搜索也使用这份数据，支持通过项目名和技术关键词定位到卡片。
+[projects.ts](docs/.vitepress/theme/projects.ts) 保存经确认的公开仓库清单，首页精选取前三项。作品页和站内搜索共用仓库名、分类、技术栈和中英日简介。作品页可以按来源、Fork、归档状态和关键词组合筛选。新增公开仓库时手动加入，构建和浏览时都不会自动拉取账号下的新仓库。
+
+关于页保留手写项目履历。三语 `about.md` 的 GitHub 项目部分已经直接链接的仓库，在清单中设置 `inBiography: true`。其余项目由 `<ProjectLinks />` 按类别补入可展开的附录。过去的项目即使没有公开链接，也可以在履历中保留文字记录。
 
 截图是可选的。把原图放在 `docs/public/images/projects/`，填写文件名和三语图注。竖屏截图设置 `portrait: true`。图片随站点构建，访客无需访问 GitHub 图片服务就能查看项目截图。
 
-构建完成后，可使用 Node.js 24 运行 `node --test tests/projects.test.mjs`，核对三语静态页面中的项目链接、锚点、精选项目与图片资源。
+构建完成后，使用 Node.js 24 运行 `node --test tests/projects.test.mjs`，核对三语项目链接、关于页履历、锚点、精选项目与图片资源。清单或仓库状态变更后，同步更新测试中的预期数量。
 
 当前截图来自 [Chromorph](https://github.com/100pangci/Chromorph/blob/b2fad77ac4450f6a67e5fee8c15a785b431601c8/artifacts/g7-extensions-overflow-menu.png)、[TeleVault](https://github.com/100pangci/TeleVault/blob/4a139a9502969162da733a555187ce4bf1142cb1/docs/webui/daily-overview-light.webp)、[Noxfold-Sync](https://github.com/100pangci/Noxfold-Sync/blob/598cfa77f0aac8e3e6cb4afff5f3f07cda065508/docs/screenshots/noxfold-showcase-status.jpg)、[PaperVaultQR](https://github.com/100pangci/PaperVaultQR/blob/5944949756f03bf0b73bca66b0cfee552bfdd049/Picture/PaperVaultQR_zh_cn.png) 的公开仓库。TeleVault 截图使用演示数据。
 
