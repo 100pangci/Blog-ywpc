@@ -18,7 +18,7 @@ VitePress 个人博客，中/英/日，GitHub Pages 部署。
 ## 架构关键点
 
 - **VitePress ^1.6.4 + Vue 3**, `"type": "module"` (ESM)
-- **全自建主题**：`docs/.vitepress/theme/index.ts` 通过 `doc-before`/`doc-after`/`layout-top` 插槽挂载自定义组件
+- **扩展 VitePress 默认主题**：`docs/.vitepress/theme/index.ts` 通过 `doc-before`/`doc-after`/`layout-top` 插槽挂载自定义组件
 - **唯一配置**：`docs/.vitepress/config.mts`（`.mts` 后缀）
 - **Base URL**：`/Blog-ywpc/`，所有硬编码 URL 须以此前缀
 - **站点地址**：`config.mts` 顶部的 `SITE_ORIGIN` / `BASE` / `SITE_URL` 是唯一来源（改域名改这里）
@@ -27,7 +27,7 @@ VitePress 个人博客，中/英/日，GitHub Pages 部署。
 - **语言**：VitePress 内置 `locales` + 自定义 `useI18n` composable（文案在 `docs/.vitepress/i18n/{zh,en,ja}.ts`）
   - `LOCALE_DATA` → VitePress `locales` 配置
   - `MESSAGES` → 组件 UI 文字（通过 `useI18n().t('nav.home')` 调用）
-- **根路由 `/`** 根据 `navigator.language` 自动 302 跳转（`docs/index.md`）
+- **根路由 `/`** 由 `docs/index.md` 在 `onMounted` 中调用 `window.location.replace`，按 `navigator.language` 的 `zh` 或 `ja` 前缀跳转，其他语言进入英文页
 - **文章元数据（构建期）**：`docs/.vitepress/plugins/blog-meta.mts` 扫描 `docs/{zh,en,ja}/{posts,life}/*.md`，解析 frontmatter、简介、阅读时间，通过虚拟模块 `virtual:blog-meta` 提供给客户端
   - 客户端**不打包 Markdown 原文**，也不在浏览器里跑 YAML 解析器（`theme` chunk 因此从 ~294KB 降到 ~82KB）
   - `useContent.ts` 只是读取 `BLOG_META` 的薄封装；`usePosts.ts` / `useLifePosts.ts` 仅做类型包装
@@ -63,7 +63,7 @@ docs/                           # VitePress root
 
 ## 文章发布
 
-- **`blogPost: true`** 标记技术博客 → 获得面包屑/标签/上下篇导航/Giscus 评论
+- 技术博客与随笔设置 **`blogPost: true`** 或非空 `tags` 后显示文章头部和上下篇导航。Giscus 单独由 `comment` 控制
 - **`<h1>` 的来源**：
   - 文章（`posts`/`life` 下的正文）：`BlogPostMeta` 用 `title` frontmatter 渲染 `<h1>`，所以正文**不要写 `# 标题`**（否则一页两个 h1，已踩坑）
   - 列表页（`posts/index.md`、`life/index.md`）与 `about.md`：不经过 `BlogPostMeta`，需要自己写 `# 标题`
