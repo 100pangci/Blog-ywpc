@@ -12,8 +12,10 @@
 
 ## 本地开发
 
+使用 Node.js 24 和 Git，在仓库根目录安装锁文件中的依赖。构建会读取 Git 历史来生成更新时间。
+
 ```bash
-npm install
+npm ci
 npm run docs:dev
 ```
 
@@ -29,7 +31,7 @@ npm run docs:dev
 
 ```md
 ---
-blogPost: true        # 标记为博客文章（必须）
+blogPost: true        # 显式开启文章布局
 title: 文章标题        # 页面标题和列表显示（必须）
 date: 2026-07-09      # 发布日期，用于排序
 author: 100pangci     # 作者名（可写 GitHub 用户名）
@@ -73,16 +75,16 @@ tags: [生活, 旅行]
 
 | 字段 | 适用 | 说明 |
 |------|------|------|
-| `blogPost` | 技术博客 | `true` 时标记为文章，获得完整文章布局 |
+| `blogPost` | 博客和随笔 | 设置为 `true` 可显示文章头部和上下篇导航。非空的 `tags` 也会开启这两项 |
 | `title` | 全部 | 页面标题，同时也作为列表显示的标题 |
 | `date` | 全部 | `YYYY-MM-DD` 格式，按此降序排列 |
 | `tags` | 全部 | 数组 `[标签1, 标签2]`，列表页可筛选 |
-| `author` | 技术博客 | 作者名，GitHub 用户名会自动显示头像 |
+| `author` | 博客和随笔 | 文章头部显示的作者名（纯文本） |
 | `description` | 全部 | 列表页显示的摘要，不填则自动截取正文 |
-| `cover` | 技术博客 | 封面图 URL 或 `/images/xxx.png` |
+| `cover` | 博客和随笔 | 封面图 URL 或 `/images/xxx.png` |
 | `comment` | 全部 | `false` 时关闭该页 Giscus 评论 |
 | `aside` | 全部 | `false` 时隐藏右侧大纲栏 |
-| `published` | 全部 | `false` 时不在任何列表中出现 |
+| `published` | 博客和随笔 | `false` 时从博客和随笔列表中排除，页面仍可通过 URL 访问 |
 
 ### Markdown 功能
 
@@ -94,7 +96,7 @@ tags: [生活, 旅行]
 - [ ] 待办的事项
 ```
 
-**代码块（带高亮和行号）：**
+**代码块（语法高亮）：**
 ````md
 ```js
 console.log('Hello World')
@@ -156,9 +158,11 @@ npm run docs:dev
 
 ```bash
 npm run docs:build
+node --test tests/projects.test.mjs
+npm run docs:preview
 ```
 
-产物在 `docs/.vitepress/dist`。
+作品集测试直接读取 `docs/.vitepress/dist`，请在改动后重新构建再运行。Pages 工作流执行安装、构建和部署，作品集测试需单独运行。
 
 ## 部署
 
@@ -212,7 +216,7 @@ themeConfig: {
 
 ## 主题架构
 
-完全自建的 VitePress 主题，不依赖 `vitepress-plugin-blog`：
+在 VitePress 默认主题上扩展布局插槽和组件：
 
 ```
 docs/.vitepress/
@@ -266,9 +270,9 @@ docs/.vitepress/
 
 **文章详情页渲染流程：**
 
-1. `theme/index.ts` 通过 `doc-before` 插槽检测 `frontmatter.blogPost === true`
+1. `theme/index.ts` 在 `doc-before` 插槽中检查 `blogPost` 或非空的 `tags`
 2. 匹配到时渲染 `BlogPostMeta`（面包屑、标题、标签等）—— SSR 直接输出静态 HTML
-3. `doc-after` 插槽追加 `BlogPostNav`（上下篇）+ Giscus 评论
+3. `doc-after` 按相同条件插入 `BlogPostNav`。评论独立判断，`comment: false` 可关闭 Giscus
 
 ## 功能
 
@@ -276,7 +280,7 @@ docs/.vitepress/
 - 暗色模式（跟随系统）
 - Giscus 评论系统
 - 页面计数器（自部署 Worker，可回退不蒜子）
-- RSS 订阅 (`/feed.xml`)
+- RSS 订阅 (`/Blog-ywpc/feed.xml`)
 - Sitemap 自动生成 + `robots.txt`
 - 每页 Open Graph / canonical 标签
 - 三语作品集、分类筛选、截图灯箱和项目搜索
